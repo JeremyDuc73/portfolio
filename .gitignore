@@ -15,4 +15,3 @@ frontend/.nuxt
 frontend/.output
 frontend/node_modules
 backend/node_modules
-package-lock.json

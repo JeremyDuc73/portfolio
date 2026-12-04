@@ -1,89 +1,110 @@
 # Portfolio - Jérémy Duc
 
-Portfolio de développeur web full-stack construit avec **Nuxt 3** (frontend) et **Hono** (backend), orchestré avec **Docker**.
+Le portfolio de jeremyduc.dev : une fenêtre de nuit sur La Plagne. Le panorama réel vu de la Grande Rochette, le
+ciel étoilé de l'heure de la visite, la vraie lune du soir, la météo en direct là-haut ; le nom se lève derrière les
+crêtes, les projets défilent dans des vitres, puis le parcours, et la page se pose sur les montagnes, au contact.
+
+**Nuxt 4** pour le site et le back office, **Hono** et SQLite pour l'API, le tout dans **Docker**, sur **Node 26**
+(la LTS active, fixée dans `.nvmrc`).
+
+Le code est en anglais (noms, classes, commentaires). Les textes affichés et les adresses (`/projets/<slug>`,
+`#parcours`, `#contact`) restent en français.
 
 ## Stack technique
 
-### Frontend
-- **Nuxt 3** — Framework Vue.js avec SSR
-- **TailwindCSS** — Styling utility-first
-- **GSAP** — Animations haute performance
-- **Lenis** — Smooth scroll
-- **Lucide Icons** — Icônes modernes
-- **VueUse** — Composables utilitaires
+### Frontend (`frontend/`)
+- **Nuxt 4** (Vue 3, rendu serveur)
+- **La scène de nuit** (`app/night/`) : JavaScript sans bibliothèque d'animation, reprise de la maquette
+  (`portfolio-maquettes/neige`). Uniquement des animations du compositeur (transform, opacity).
+- **Lenis** : défilement doux à la molette
+- **Tailwind 4** et **Lucide** : seulement pour le back office (`/admin`)
 
-### Backend
-- **Hono** — Framework web ultrarapide TypeScript
-- **Zod** — Validation des données
-- **CORS** — Gestion cross-origin
-- **tsx** — Exécution TypeScript en développement
+### Backend (`backend/`)
+- **Hono** et **better-sqlite3** (`data/portfolio.db`, captures dans `data/uploads/`)
 
 ### DevOps
-- **Docker & Docker Compose** — Conteneurisation
-- **GitHub Actions** — CI/CD (lint, build, deploy)
+- **Docker & Docker Compose**, **GitHub Actions** (CI, puis images sur GHCR et déploiement par SSH)
 
 ## Démarrage rapide
 
-### Prérequis
-- Docker & Docker Compose
-- Node.js 20+ (pour le développement local sans Docker)
-
-### Avec Docker (recommandé)
-
 ```bash
-# Cloner le projet
-git clone https://github.com/jeremyduc/portfolio.git
-cd portfolio
-
-# Lancer en développement
 docker compose up --build
-
-# Frontend : http://localhost:11500
-# Backend  : http://localhost:11501
+# Site et back office : http://localhost:11500 (/admin, mot de passe local « admin »)
+# API : http://localhost:11501
 ```
 
-### Sans Docker
+Après un changement de dépendances, `-V` recrée les volumes anonymes de `node_modules` (sans lui, les conteneurs
+gardent les anciens paquets) :
 
 ```bash
-# Backend
-cd backend
-npm install
-cp .env.example .env
-npm run dev
-
-# Frontend (dans un autre terminal)
-cd frontend
-npm install
-npm run dev
+docker compose up -d --build -V
 ```
 
-## Structure du projet
+Pour partir des données du site en ligne (projets, parcours, textes ; les images restent celles du site en ligne) :
+
+```bash
+docker compose exec backend npx tsx scripts/import-from-live.ts
+```
+
+## Le site
+
+| Page | Ce qu'elle montre |
+|------|-------------------|
+| `/` | Intro (le nom se lève), un écran par projet affiché, le parcours, le contact |
+| `/projets/<slug>` | Un projet en grand, son récit, ses captures, puis le projet suivant |
+| `/maintenance` | Le site en maintenance (réglage du back office) |
+| `/admin` | Le back office |
+
+Les anciennes adresses redirigent : `/projects/<slug>` vers `/projets/<slug>`, `/skills/<id>` vers `/#parcours`.
+
+### Structure du front
 
 ```
-portfolio/
-├── frontend/                 # Nuxt 3
-│   ├── assets/css/          # Styles globaux
-│   ├── components/          # Composants Vue
-│   │   ├── sections/        # Sections de la page
-│   │   ├── CustomCursor.vue
-│   │   ├── TheNavbar.vue
-│   │   └── TheFooter.vue
-│   ├── composables/         # Composables (API, animations)
-│   ├── layouts/             # Layouts Nuxt
-│   ├── pages/               # Pages
-│   ├── plugins/             # Plugins (GSAP, Lenis)
-│   └── public/              # Assets statiques
-├── backend/                  # Hono
-│   └── src/
-│       ├── server.ts        # Point d'entrée
-│       ├── app.ts           # Configuration Hono
-│       └── routes/          # Routes API (projects, contact, about)
-├── .github/workflows/        # GitHub Actions
-│   ├── ci.yml               # CI (lint, build, docker)
-│   └── deploy.yml           # Déploiement automatique
-├── docker-compose.yml        # Dev
-└── docker-compose.prod.yml   # Production
+frontend/
+├── app/
+│   ├── night/                # la scène : panorama (scenery.js, mountains.js), ciel (sky.js, stars.js),
+│   │                         # lune (moon.js), et page.js qui démarre tout et l'arrête au démontage
+│   ├── assets/css/night.css  # styles du site public (admin.css : ceux du back office)
+│   ├── components/           # ProjectSection, CareerSection, LetterTitle, RollingLink, SiteFooter, CreditsDialog
+│   ├── composables/          # usePortfolioData (données de l'API)
+│   ├── utils/portfolio.ts    # tri, stack, récit, textes par défaut
+│   ├── pages/                # index, projets/[slug], maintenance, admin
+│   ├── layouts/default.vue   # charge night.css et précharge les polices
+│   └── error.vue             # page introuvable, dans la même nuit
+└── public/fonts/             # Big Shoulders Display et Instrument Sans (licence OFL)
 ```
+
+### Le back office
+
+- **Le site → Intro** : le nom, le métier (titre de l'onglet), le texte d'introduction.
+- **Le site → Parcours** : le texte de présentation, les formations et expériences (la plus récente en haut).
+- **Le site → Contact** : le grand titre (une ligne par ligne), l'email, GitHub, LinkedIn.
+- **Gestion → Compétences** : la stack du parcours, groupée par catégorie, dans l'ordre.
+- **Gestion → Projets** : un projet coché « Affiché sur le site » a son écran sur l'accueil (dans l'ordre) et sa
+  page. Sorte, accroche, année, description, récit de la page (paragraphes, `## ` intertitres, `- ` listes), liens,
+  technologies, capture principale et galerie avec légendes. Les captures PNG et JPEG sont converties en WebP
+  dans le navigateur avant l'envoi.
+
+### La connexion au back office
+
+- **Premier démarrage** (table `admin` vide) : le mot de passe est `ADMIN_PASSWORD` s'il est défini ; sinon, en
+  production, un mot de passe aléatoire, écrit une seule fois dans les logs du backend (`docker compose logs
+  backend`) ; en local, « admin ».
+- **Mot de passe** haché avec scrypt et un sel aléatoire. Un hash de l'ancien format (sha256 sans sel) est encore
+  accepté, puis remplacé à la connexion suivante.
+- **Sessions** de 7 jours : un jeton aléatoire, gardé haché en base (`admin_sessions`) et supprimé à la
+  déconnexion. Une session expirée ramène à l'écran de connexion.
+- **Essais limités** : 5 échecs par adresse et 50 en tout par quart d'heure, puis une réponse 429 avec
+  `Retry-After`. L'adresse est la dernière de `X-Forwarded-For` : l'API doit rester derrière le reverse proxy (en
+  production, elle n'écoute que sur `127.0.0.1:3333`).
+- **Changer le mot de passe** demande l'actuel. Le nouveau fait au moins 12 caractères, et les autres sessions sont
+  déconnectées.
+
+### Sources des données affichées
+
+Le relief vient des données Copernicus (EU-DEM), SRTM et GMTED2010 via les AWS Terrain Tiles, les sommets de
+Wikidata, les étoiles du Yale Bright Star Catalog, la météo d'Open-Meteo (CC BY 4.0, qui demande un lien près de la
+météo affichée : la ligne météo elle-même). Les crédits complets sont dans la fenêtre « Crédits » du pied de page.
 
 ## Ports
 
@@ -94,28 +115,24 @@ portfolio/
 
 ## CI/CD
 
-### Pipeline CI (`.github/workflows/ci.yml`)
-- **Lint** frontend et backend en parallèle
-- **Build** frontend et backend
-- **Docker build** des images de production
+- **CI** (`.github/workflows/ci.yml`) : lint et build du front et du back, puis build des images.
+- **Deploy** (`.github/workflows/deploy.yml`) : à chaque push sur `main`, images poussées sur GHCR et déploiement
+  par SSH. Secrets : `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_SSH_KEY`, `DEPLOY_PATH`.
 
-### Pipeline Deploy (`.github/workflows/deploy.yml`)
-- Build et push des images Docker vers GitHub Container Registry
-- Déploiement automatique via SSH sur le serveur
+### Dépendances
 
-### Secrets GitHub à configurer
-- `DEPLOY_HOST` — IP/hostname du serveur
-- `DEPLOY_USER` — Utilisateur SSH
-- `DEPLOY_SSH_KEY` — Clé SSH privée
-- `DEPLOY_PATH` — Chemin du projet sur le serveur
-
-## Production
+Les versions sont figées par les `package-lock.json` du front et du back : la CI et les images Docker installent
+avec `npm ci`, sur la version de Node de `.nvmrc`. Après un changement dans un `package.json`, régénérer le lockfile
+avec Node 26, dans un conteneur (le dossier `node_modules` local est celui des conteneurs) :
 
 ```bash
-# Déployer en production
-docker compose -f docker-compose.prod.yml up -d --build
+cd frontend   # ou backend
+docker run --rm -u "$(id -u):$(id -g)" -e npm_config_cache=/tmp/npm -v "$PWD":/app -w /app node:26-alpine npm install --package-lock-only --ignore-scripts
 ```
+
+puis `docker compose up -d --build -V`. TypeScript reste en 6.0 tant que typescript-eslint ne prend pas en charge
+la 7.
 
 ## Licence
 
-MIT - Jérémy Duc
+MIT - Jérémy Duc. Les polices sont sous licence SIL Open Font License (`frontend/public/fonts/`).

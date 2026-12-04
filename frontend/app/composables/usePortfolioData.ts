@@ -50,6 +50,10 @@ export interface Project {
   demo: string
   featured: boolean
   sort_order: number
+  kind: string // what it is, above the title (« Jeu en ligne »)
+  tagline: string // the hook line, under the title
+  year: string
+  content: string // the story of the project page: paragraphs, « ## » headings, « - » lists
   skill_ids?: number[]
   skills?: ProjectSkill[]
   images?: ProjectImage[]
@@ -57,11 +61,22 @@ export interface Project {
 
 export type SiteContent = Record<string, string>
 
-const getApiUrl = () => {
+export const getApiUrl = () => {
   const config = useRuntimeConfig()
   return import.meta.server
     ? (config.apiServerUrl || config.public.apiUrl)
     : config.public.apiUrl
+}
+
+// an image's address for the browser: full addresses stay as they are, the API's paths (« /api/uploads/… ») get the
+// API's public address (never the Docker network's, even when rendering on the server)
+export const useImageUrl = () => {
+  const base = useRuntimeConfig().public.apiUrl
+  return (url?: string | null) => {
+    if (!url) return ''
+    if (/^(https?:)?\/\//.test(url) || url.startsWith('data:')) return url
+    return `${base}${url.startsWith('/') ? '' : '/'}${url}`
+  }
 }
 
 export const usePortfolioData = () => {

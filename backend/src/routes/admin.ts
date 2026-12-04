@@ -1,33 +1,61 @@
-import { Hono } from 'hono'
+import { Hono, type Context } from 'hono'
 import { db } from '../db/index.js'
-import { adminAuth, hashPassword } from '../middleware/auth.js'
+import { adminAuth, clearFailures, clientAddress, createSession, deleteOtherSessions, deleteSession, recordFailure, retryAfter, tooManyTries } from '../middleware/auth.js'
+import { hashPassword, MAX_PASSWORD_LENGTH, MIN_PASSWORD_LENGTH, verifyPassword } from '../password.js'
 
 export const adminRoutes = new Hono()
 
-// Login — returns token (hashed password) if correct
+const readJson = (c: Context) => c.req.json<Record<string, unknown>>().catch(() => ({} as Record<string, unknown>))
+const storedHash = () => (db.prepare('SELECT password_hash FROM admin WHERE id = 1').get() as { password_hash: string } | undefined)?.password_hash
+
+// Login: checks the password and opens a session
 adminRoutes.post('/login', async (c) => {
-  const { password } = await c.req.json<{ password: string }>()
-  if (!password) return c.json({ error: 'Mot de passe requis' }, 400)
+  const address = clientAddress(c)
+  const wait = retryAfter(address)
+  if (wait) return tooManyTries(c, wait)
 
-  const hash = hashPassword(password)
-  const admin = db.prepare('SELECT password_hash FROM admin WHERE id = 1').get() as { password_hash: string } | undefined
+  const { password } = await readJson(c)
+  if (typeof password !== 'string' || !password) return c.json({ error: 'Mot de passe requis' }, 400)
 
-  if (!admin || hash !== admin.password_hash) {
+  const stored = storedHash()
+  const check = stored && password.length <= MAX_PASSWORD_LENGTH ? await verifyPassword(password, stored) : { ok: false, outdated: false }
+  if (!check.ok) {
+    recordFailure(address)
     return c.json({ error: 'Mot de passe incorrect' }, 401)
   }
-
-  return c.json({ token: hash })
+  clearFailures(address)
+  // an old hash (unsalted sha256) is replaced as soon as the password is known
+  if (check.outdated) db.prepare('UPDATE admin SET password_hash = ? WHERE id = 1').run(await hashPassword(password))
+  return c.json(createSession())
 })
 
-// Change password
+adminRoutes.post('/logout', adminAuth, (c) => {
+  deleteSession(c.get('sessionHash'))
+  return c.json({ success: true })
+})
+
+// Change password: asks for the current one, and logs out the other sessions
 adminRoutes.post('/password', adminAuth, async (c) => {
-  const { newPassword } = await c.req.json<{ newPassword: string }>()
-  if (!newPassword || newPassword.length < 4) {
-    return c.json({ error: 'Mot de passe trop court (min 4 caractères)' }, 400)
+  const address = clientAddress(c)
+  const wait = retryAfter(address)
+  if (wait) return tooManyTries(c, wait)
+
+  const { currentPassword, newPassword } = await readJson(c)
+  if (typeof newPassword !== 'string' || newPassword.length < MIN_PASSWORD_LENGTH || newPassword.length > MAX_PASSWORD_LENGTH) {
+    return c.json({ error: `Le nouveau mot de passe doit faire au moins ${MIN_PASSWORD_LENGTH} caractères` }, 400)
   }
-  const hash = hashPassword(newPassword)
-  db.prepare('UPDATE admin SET password_hash = ? WHERE id = 1').run(hash)
-  return c.json({ success: true, token: hash })
+  const stored = storedHash()
+  const check = stored && typeof currentPassword === 'string' && currentPassword.length <= MAX_PASSWORD_LENGTH
+    ? await verifyPassword(currentPassword, stored)
+    : { ok: false, outdated: false }
+  if (!check.ok) {
+    recordFailure(address)
+    return c.json({ error: 'Mot de passe actuel incorrect' }, 400)
+  }
+  clearFailures(address)
+  db.prepare('UPDATE admin SET password_hash = ? WHERE id = 1').run(await hashPassword(newPassword))
+  deleteOtherSessions(c.get('sessionHash'))
+  return c.json({ success: true })
 })
 
 // ─── ABOUT ───────────────────────────────────────────────
@@ -109,8 +137,8 @@ adminRoutes.get('/projects', adminAuth, (c) => {
 
 adminRoutes.post('/projects', adminAuth, async (c) => {
   const data = await c.req.json()
-  const result = db.prepare('INSERT INTO projects (slug, title, description, tags, image, github, demo, featured, sort_order) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
-    .run(data.slug, data.title, data.description, JSON.stringify(data.tags || []), data.image || '', data.github || '', data.demo || '', data.featured ? 1 : 0, data.sort_order || 0)
+  const result = db.prepare('INSERT INTO projects (slug, title, description, tags, image, github, demo, featured, sort_order, kind, tagline, year, content) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .run(data.slug, data.title, data.description, JSON.stringify(data.tags || []), data.image || '', data.github || '', data.demo || '', data.featured ? 1 : 0, data.sort_order || 0, data.kind || '', data.tagline || '', data.year || '', data.content || '')
   const projectId = result.lastInsertRowid
   // Sync skills
   if (Array.isArray(data.skill_ids)) {
@@ -123,8 +151,8 @@ adminRoutes.post('/projects', adminAuth, async (c) => {
 adminRoutes.put('/projects/:id', adminAuth, async (c) => {
   const id = c.req.param('id')
   const data = await c.req.json()
-  db.prepare('UPDATE projects SET slug=?, title=?, description=?, tags=?, image=?, github=?, demo=?, featured=?, sort_order=? WHERE id=?')
-    .run(data.slug, data.title, data.description, JSON.stringify(data.tags || []), data.image || '', data.github || '', data.demo || '', data.featured ? 1 : 0, data.sort_order || 0, id)
+  db.prepare('UPDATE projects SET slug=?, title=?, description=?, tags=?, image=?, github=?, demo=?, featured=?, sort_order=?, kind=?, tagline=?, year=?, content=? WHERE id=?')
+    .run(data.slug, data.title, data.description, JSON.stringify(data.tags || []), data.image || '', data.github || '', data.demo || '', data.featured ? 1 : 0, data.sort_order || 0, data.kind || '', data.tagline || '', data.year || '', data.content || '', id)
   // Sync skills
   if (Array.isArray(data.skill_ids)) {
     db.prepare('DELETE FROM project_skills WHERE project_id = ?').run(id)
@@ -153,6 +181,17 @@ adminRoutes.post('/projects/:id/images', adminAuth, async (c) => {
   const result = db.prepare('INSERT INTO project_images (project_id, url, caption, sort_order) VALUES (?, ?, ?, ?)')
     .run(projectId, data.url, data.caption || '', maxOrder + 1)
   return c.json({ success: true, id: result.lastInsertRowid })
+})
+
+// Update a gallery image's caption (and order, when given)
+adminRoutes.put('/projects/:id/images/:imageId', adminAuth, async (c) => {
+  const { id, imageId } = c.req.param()
+  const data = await c.req.json()
+  const image = db.prepare('SELECT * FROM project_images WHERE id = ? AND project_id = ?').get(imageId, id) as any
+  if (!image) return c.json({ error: 'Image introuvable' }, 404)
+  db.prepare('UPDATE project_images SET caption = ?, sort_order = ? WHERE id = ?')
+    .run(typeof data.caption === 'string' ? data.caption : image.caption, Number.isFinite(data.sort_order) ? data.sort_order : image.sort_order, imageId)
+  return c.json({ success: true })
 })
 
 adminRoutes.delete('/projects/:id/images/:imageId', adminAuth, (c) => {

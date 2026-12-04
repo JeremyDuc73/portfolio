@@ -3,7 +3,6 @@ import { cors } from 'hono/cors'
 import { logger } from 'hono/logger'
 import { initDB, db } from './db/index.js'
 import { projectsRoutes } from './routes/projects.js'
-// contact routes removed
 import { aboutRoutes } from './routes/about.js'
 import { contentRoutes } from './routes/content.js'
 import { adminRoutes } from './routes/admin.js'
@@ -28,36 +27,6 @@ app.get('/', (c) => c.json({ status: 'ok', name: 'Portfolio API - Jérémy Duc' 
 app.get('/api/maintenance', (c) => {
   const settings = db.prepare('SELECT maintenance_mode, maintenance_message FROM settings WHERE id = 1').get()
   return c.json(settings || { maintenance_mode: 0, maintenance_message: '' })
-})
-
-// Public skill detail (with associated projects via join table)
-app.get('/api/skills/:id', (c) => {
-  const id = c.req.param('id')
-  const skill = db.prepare('SELECT * FROM skills WHERE id = ?').get(id) as any
-  if (!skill) return c.json({ error: 'Not found' }, 404)
-
-  const related = db.prepare(`
-    SELECT p.* FROM projects p
-    INNER JOIN project_skills ps ON ps.project_id = p.id
-    WHERE ps.skill_id = ?
-    ORDER BY p.sort_order
-  `).all(id) as any[]
-
-  const projects = related.map((p: any) => {
-    const sids = (db.prepare('SELECT skill_id FROM project_skills WHERE project_id = ?').all(p.id) as any[]).map((r: any) => r.skill_id)
-    const skills = sids.length
-      ? db.prepare(`SELECT id, name, category FROM skills WHERE id IN (${sids.map(() => '?').join(',')})`).all(...sids) as any[]
-      : []
-    return {
-      ...p,
-      tags: JSON.parse(p.tags || '[]'),
-      featured: !!p.featured,
-      skills,
-      images: db.prepare('SELECT * FROM project_images WHERE project_id = ? ORDER BY sort_order').all(p.id),
-    }
-  })
-
-  return c.json({ ...skill, projects })
 })
 
 // Serve uploaded files

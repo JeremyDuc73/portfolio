@@ -2,7 +2,8 @@ import Database, { type Database as DatabaseType } from 'better-sqlite3'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { existsSync, mkdirSync } from 'node:fs'
-import { createHash } from 'node:crypto'
+import { randomBytes } from 'node:crypto'
+import { hashPasswordSync } from '../password.js'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const DB_DIR = resolve(__dirname, '../../data')
@@ -61,6 +62,12 @@ export function initDB() {
     CREATE TABLE IF NOT EXISTS admin (
       id INTEGER PRIMARY KEY CHECK (id = 1),
       password_hash TEXT NOT NULL
+    );
+
+    CREATE TABLE IF NOT EXISTS admin_sessions (
+      token_hash TEXT PRIMARY KEY,
+      created_at INTEGER NOT NULL,
+      expires_at INTEGER NOT NULL
     );
 
     CREATE TABLE IF NOT EXISTS settings (
@@ -221,12 +228,16 @@ export function initDB() {
     insertMany(defaults)
   }
 
-  // Seed default admin password: "admin" (hashed simply — change in production)
+  // Admin password on the first start: ADMIN_PASSWORD when set, « admin » in development, otherwise a random one
+  // shown once in the logs (to change in the back office)
   const adminCount = db.prepare('SELECT COUNT(*) as c FROM admin').get() as { c: number }
   if (adminCount.c === 0) {
-    // Simple hash for default password "admin" - user should change this
-    const hash = createHash('sha256').update('admin').digest('hex')
-    db.prepare('INSERT INTO admin (id, password_hash) VALUES (1, ?)').run(hash)
+    let password = process.env.ADMIN_PASSWORD
+    if (!password && process.env.NODE_ENV === 'production') {
+      password = randomBytes(18).toString('base64url')
+      console.warn(`[auth] first start: generated admin password ${password} (change it in the back office)`)
+    }
+    db.prepare('INSERT INTO admin (id, password_hash) VALUES (1, ?)').run(hashPasswordSync(password || 'admin'))
   }
 
   // Migration: add description column to skills if missing
@@ -234,6 +245,18 @@ export function initDB() {
     db.prepare("SELECT description FROM skills LIMIT 1").get()
   } catch {
     db.prepare("ALTER TABLE skills ADD COLUMN description TEXT NOT NULL DEFAULT ''").run()
+  }
+
+  // Migration: project fields of the redesigned site (project sections on the home page, project pages)
+  const projectColumns = (db.prepare('PRAGMA table_info(projects)').all() as { name: string }[]).map((col) => col.name)
+  const newProjectColumns: [string, string][] = [
+    ['kind', "TEXT NOT NULL DEFAULT ''"], // what it is, shown above the title (e.g. "Jeu en ligne")
+    ['tagline', "TEXT NOT NULL DEFAULT ''"], // one-line pitch under the title
+    ['year', "TEXT NOT NULL DEFAULT ''"],
+    ['content', "TEXT NOT NULL DEFAULT ''"], // project page text: paragraphs, "## " headings and "- " lists
+  ]
+  for (const [column, definition] of newProjectColumns) {
+    if (!projectColumns.includes(column)) db.prepare(`ALTER TABLE projects ADD COLUMN ${column} ${definition}`).run()
   }
 
   console.log('✅ Database initialized')
