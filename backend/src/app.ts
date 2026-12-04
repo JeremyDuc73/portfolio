@@ -2,13 +2,15 @@ import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import { logger } from 'hono/logger'
 import { initDB, db } from './db/index.js'
+import { applyContentRelease } from './db/content-release.js'
 import { projectsRoutes } from './routes/projects.js'
 import { aboutRoutes } from './routes/about.js'
 import { contentRoutes } from './routes/content.js'
 import { adminRoutes } from './routes/admin.js'
 
-// Initialize database and seed defaults
+// Initialize database and seed defaults, then apply the content shipped with the code if this database lacks it
 initDB()
+applyContentRelease()
 
 const app = new Hono()
 

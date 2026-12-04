@@ -1,0 +1,541 @@
+{
+  "id": "2026-12-04-refonte",
+  "about": {
+    "name": "Jérémy Duc",
+    "title": "Développeur Web Full-Stack",
+    "bio": "Passionné par le développement web moderne, je conçois des applications performantes et élégantes. Mon approche combine créativité technique et attention aux détails pour créer des expériences utilisateur exceptionnelles.",
+    "location": "Lyon et La plagne - Savoie",
+    "email": "ducjeremy.web@gmail.com",
+    "github": "https://github.com/JeremyDuc73",
+    "linkedin": "https://linkedin.com/in/jeremyduc"
+  },
+  "skills": [
+    {
+      "id": 35,
+      "name": "TypeScript",
+      "level": 50,
+      "category": "Frontend",
+      "description": "",
+      "sort_order": 0
+    },
+    {
+      "id": 13,
+      "name": "NuxtJS",
+      "level": 95,
+      "category": "Frontend",
+      "description": "",
+      "sort_order": 1
+    },
+    {
+      "id": 14,
+      "name": "ReactJS",
+      "level": 85,
+      "category": "Frontend",
+      "description": "",
+      "sort_order": 2
+    },
+    {
+      "id": 15,
+      "name": "Vue.JS",
+      "level": 90,
+      "category": "Frontend",
+      "description": "",
+      "sort_order": 3
+    },
+    {
+      "id": 16,
+      "name": "TailwindCSS",
+      "level": 95,
+      "category": "Frontend",
+      "description": "",
+      "sort_order": 4
+    },
+    {
+      "id": 17,
+      "name": "Hono",
+      "level": 90,
+      "category": "Backend",
+      "description": "",
+      "sort_order": 5
+    },
+    {
+      "id": 36,
+      "name": "Three.js",
+      "level": 50,
+      "category": "Frontend",
+      "description": "",
+      "sort_order": 5
+    },
+    {
+      "id": 39,
+      "name": "Fastify",
+      "level": 50,
+      "category": "Backend",
+      "description": "",
+      "sort_order": 5
+    },
+    {
+      "id": 18,
+      "name": "PostgreSQL",
+      "level": 80,
+      "category": "Backend",
+      "description": "",
+      "sort_order": 6
+    },
+    {
+      "id": 37,
+      "name": "Astro",
+      "level": 50,
+      "category": "Frontend",
+      "description": "",
+      "sort_order": 6
+    },
+    {
+      "id": 40,
+      "name": "Discord.js",
+      "level": 50,
+      "category": "Backend",
+      "description": "",
+      "sort_order": 6
+    },
+    {
+      "id": 21,
+      "name": "Docker",
+      "level": 85,
+      "category": "DevOps",
+      "description": "",
+      "sort_order": 7
+    },
+    {
+      "id": 38,
+      "name": "Tauri",
+      "level": 50,
+      "category": "Frontend",
+      "description": "",
+      "sort_order": 7
+    },
+    {
+      "id": 22,
+      "name": "CI/CD - Github Actions",
+      "level": 85,
+      "category": "DevOps",
+      "description": "",
+      "sort_order": 8
+    },
+    {
+      "id": 23,
+      "name": "Linux / Ubuntu",
+      "level": 80,
+      "category": "DevOps",
+      "description": "",
+      "sort_order": 9
+    },
+    {
+      "id": 24,
+      "name": "Git",
+      "level": 90,
+      "category": "DevOps",
+      "description": "",
+      "sort_order": 10
+    },
+    {
+      "id": 25,
+      "name": "Adonis",
+      "level": 50,
+      "category": "Backend",
+      "description": "",
+      "sort_order": 10
+    },
+    {
+      "id": 26,
+      "name": "ExpressJS",
+      "level": 50,
+      "category": "Backend",
+      "description": "",
+      "sort_order": 11
+    },
+    {
+      "id": 27,
+      "name": "CI/CD - Gitlab",
+      "level": 50,
+      "category": "DevOps",
+      "description": "",
+      "sort_order": 12
+    },
+    {
+      "id": 28,
+      "name": "Symfony",
+      "level": 50,
+      "category": "Backend",
+      "description": "",
+      "sort_order": 13
+    },
+    {
+      "id": 29,
+      "name": "Laravel",
+      "level": 50,
+      "category": "Backend",
+      "description": "",
+      "sort_order": 14
+    },
+    {
+      "id": 30,
+      "name": "Filament",
+      "level": 50,
+      "category": "Backend",
+      "description": "",
+      "sort_order": 15
+    },
+    {
+      "id": 31,
+      "name": "Caddy",
+      "level": 50,
+      "category": "DevOps",
+      "description": "",
+      "sort_order": 16
+    },
+    {
+      "id": 32,
+      "name": "Sass",
+      "level": 50,
+      "category": "Frontend",
+      "description": "",
+      "sort_order": 17
+    },
+    {
+      "id": 33,
+      "name": "Wordpress",
+      "level": 50,
+      "category": "DevOps",
+      "description": "",
+      "sort_order": 18
+    },
+    {
+      "id": 34,
+      "name": "ACF",
+      "level": 50,
+      "category": "DevOps",
+      "description": "",
+      "sort_order": 19
+    }
+  ],
+  "experience": [
+    {
+      "id": 1,
+      "role": "Développeur Web Full-Stack",
+      "company": "Projets personnels & open source",
+      "period": "2021 - Présent",
+      "description": "Conception et développement d'applications web modernes avec des technologies variées.",
+      "sort_order": 1
+    },
+    {
+      "id": 2,
+      "role": "1ère année développement de jeux vidéo",
+      "company": "Gaming Campus - Lyon",
+      "period": "2021",
+      "description": "J'ai pu durant cette année de formation découvrir les bases du code dans le domaine du jeu vidéo mais aussi pour le web.",
+      "sort_order": 2
+    },
+    {
+      "id": 3,
+      "role": "Titre RNCP CDA | Bachelor développeur web",
+      "company": "École supérieure du digital - Lyon",
+      "period": "2022-2025",
+      "description": "Durant ces trois années j'ai pu découvrir de nombreuses facettes du développement web fullstack, de nombreuses technologies et j'ai pu monter en compétences dans de nombreux domaines.",
+      "sort_order": 3
+    },
+    {
+      "id": 6,
+      "role": "Stagiaire développeur web",
+      "company": "Merci Creative",
+      "period": "mai 2024 - août 2024",
+      "description": "Durant 4 mois j'ai effectué un stage au sein de MerciCreative, une agence digitale basée en Savoie. J'ai pu découvrir le travail en entreprise et les responsabilités que cela apporte. J'ai pu travailler avec WordPress, Pug, Sass, et j'ai développé un plugin pour faire le lien entre Square et WordPress pour une boutique en ligne.",
+      "sort_order": 4
+    },
+    {
+      "id": 5,
+      "role": "Alternant développeur fullstack",
+      "company": "LesBonsTech",
+      "period": "2024-2027",
+      "description": "Je suis actuellement alternant au sein de l'agence digitale LesBonsTech, je peux au quotidien travailler avec WordPress et notre thème custom, Laravel, Filament et je peux monter en compétence notamment en gestion de projet.",
+      "sort_order": 5
+    },
+    {
+      "id": 4,
+      "role": "Master développement web",
+      "company": "ESCEN TECH - Lyon",
+      "period": "2025-2027",
+      "description": "Je suis actuellement en première année de master au sein de l'ESCEN à Lyon et j'ai pu commencer à approfondir des connaissances en infrastructure réseau, en IA, et en gestion de projet.",
+      "sort_order": 6
+    }
+  ],
+  "projects": [
+    {
+      "id": 10,
+      "slug": "holopocket",
+      "title": "HoloPocket",
+      "description": "Jeu de collection de cartes Pokémon, projet de fan gratuit et non officiel, sans aucun achat. Toutes les extensions en français, avec leurs vraies raretés et leur cote Cardmarket. On ouvre des boosters, on complète ses classeurs, on échange et on enchérit entre joueurs, on monte des équipes avec chat, objectifs et raids, et on joue aux mini-jeux et au quiz en direct. Application installable avec notifications, chambre en 3D et bot Discord.",
+      "tags": [],
+      "image": "/api/uploads/1796385941627-v3k4tz.webp",
+      "github": "https://github.com/JeremyDuc73/holopocket",
+      "demo": "https://holopocket.fr",
+      "featured": true,
+      "sort_order": 0,
+      "kind": "Projet principal · jeu en ligne",
+      "tagline": "Un jeu de collection de cartes Pokémon, gratuit et sans achat.",
+      "year": "2026",
+      "content": "HoloPocket est un jeu de collection de cartes Pokémon en ligne : un projet de fan, gratuit et non officiel, sans aucun achat. Toutes les extensions y sont, avec les vraies cartes en français, leurs vraies raretés et leur cote Cardmarket.\n\n## Le jeu\n- Ouvrir des boosters avec son énergie, compléter ses classeurs et ses master sets\n- Échanger et enchérir entre joueurs, avec la monnaie du jeu\n- Monter une équipe : chat, objectifs communs, raids et duels\n- Des mini-jeux chaque jour et un quiz en direct\n- Une chambre en 3D à décorer, un partenaire Pokémon, un bot Discord\n\n## Sous le capot\nLe catalogue vient de l'API TCGdex et du guide des prix public de Cardmarket, relus chaque nuit ; les extensions de Pokémon TCG Pocket viennent de Poképédia.\n\nToute action qui touche aux pièces ou aux cartes est une transaction PostgreSQL avec verrous de ligne, et chaque mouvement est écrit dans un journal : un solde ne peut pas devenir négatif, même quand deux actions arrivent en même temps.\n\n- API : Fastify, PostgreSQL en SQL brut, zod\n- Interface : React 19, Vite, Tailwind 4, TanStack Query, Three.js pour la 3D\n- Application installable, avec notifications\n- Bot Discord (discord.js), images de partage générées avec satori",
+      "skill_ids": [
+        14,
+        18,
+        21,
+        24,
+        35,
+        36,
+        39,
+        40
+      ],
+      "images": [
+        {
+          "id": 2,
+          "url": "/api/uploads/1796385941648-ows9zm.webp",
+          "caption": "Le marché : les cartes mises aux enchères par les joueurs",
+          "sort_order": 1
+        },
+        {
+          "id": 3,
+          "url": "/api/uploads/1796385941662-56jb11.webp",
+          "caption": "Une carte qui sort d'un booster, avec le partenaire à côté",
+          "sort_order": 2
+        },
+        {
+          "id": 4,
+          "url": "/api/uploads/1796385941674-40foue.webp",
+          "caption": "Le catalogue public : chaque extension, ses cartes et leur cote",
+          "sort_order": 3
+        },
+        {
+          "id": 5,
+          "url": "/api/uploads/1796385941682-e58ryj.webp",
+          "caption": "L'accueil : de quoi ouvrir 10 boosters dès l'inscription",
+          "sort_order": 4
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "playnext",
+      "title": "PlayNext",
+      "description": "Fini le « on joue à quoi ce soir ? ». Application Windows qui rassemble les bibliothèques Steam, Xbox, Epic et Riot d'un groupe d'amis, trouve les jeux multijoueur que tout le monde peut lancer et organise un vote secret, avec veto et roulette en cas d'égalité.",
+      "tags": [],
+      "image": "/api/uploads/1796380608167-1clasg.webp",
+      "github": "https://github.com/JeremyDuc73/PlayNext",
+      "demo": "https://playnext.jeremyduc.dev",
+      "featured": true,
+      "sort_order": 1,
+      "kind": "Application Windows",
+      "tagline": "Choisir à quoi jouer entre amis, sans y passer la soirée.",
+      "year": "2026",
+      "content": "PlayNext règle la question du soir entre amis : à quoi on joue ? L'application rassemble les bibliothèques Steam, Xbox, Epic et Riot du groupe, garde les jeux multijoueur que tout le monde peut lancer, et organise un vote secret.\n\n## Comment ça marche\n- Chacun met de côté de 1 à 5 jeux parmi ceux que tout le monde a\n- Tout le monde vote en même temps, sans voir les bulletins des autres : Chaud, Pourquoi pas ou Pass\n- Un veto sort un jeu de la soirée\n- Le jeu qui met tout le monde d'accord l'emporte ; en cas d'égalité, la roulette tranche\n\n## Les bibliothèques\nLes jeux installés sont détectés sur le PC, et les chemins de fichiers y restent. La possession Steam, Xbox et Epic distingue « on l'a » de « on l'a installé », et avec Steam Family, seuls les jeux jouables en même temps apparaissent en commun.\n\n## Sous le capot\n- Application Windows : Tauri 2 et React\n- API : Fastify et PostgreSQL, connexion avec Discord\n- Bot Discord : lobby, vote et jeu retenu, sans divulguer les bulletins\n- Site public en Astro\n- Sans publicité, sans revente de données, sous licence MIT",
+      "skill_ids": [
+        14,
+        18,
+        21,
+        24,
+        35,
+        37,
+        38,
+        39
+      ],
+      "images": []
+    },
+    {
+      "id": 9,
+      "slug": "lumeo",
+      "title": "Lumeo",
+      "description": "Plateforme d'échange de micro-services avec monnaie intégrée à l'application.",
+      "tags": [
+        "Nuxt",
+        "Symfony",
+        "Mercure",
+        "TailwindCSS",
+        "Stripe"
+      ],
+      "image": "/api/uploads/1796380608173-zq1n76.webp",
+      "github": "https://github.com/JeremyDuc73/lumeo",
+      "demo": "https://lumeo.jeremyduc.dev",
+      "featured": true,
+      "sort_order": 2,
+      "kind": "Plateforme web",
+      "tagline": "Une plateforme d'échange de micro-services, avec sa propre monnaie.",
+      "year": "",
+      "content": "",
+      "skill_ids": [
+        13,
+        16,
+        18,
+        21,
+        22,
+        23,
+        24,
+        28,
+        31,
+        32
+      ],
+      "images": []
+    },
+    {
+      "id": 3,
+      "slug": "cinezone",
+      "title": "Cinezone",
+      "description": "Site web qui est une base de films, les utilisateurs ont la possibilité de créer des watchlists, d'aimer des films, de laisser des notes et des commentaires. Les administrateurs peuvent ajouter des films via l'api TMDB automatiquement ou un par un à la demande.",
+      "tags": [
+        "Nuxt",
+        "TailwindCSS",
+        "ExpressJS",
+        "GSAP",
+        "Docker",
+        "PostgreSQL",
+        "TMDB API",
+        "Pinia",
+        "Multer"
+      ],
+      "image": "/api/uploads/1796380608178-yz5f5b.webp",
+      "github": "https://github.com/JeremyDuc73/projet-fil-rouge-master1",
+      "demo": "https://cinezone.jeremyduc.dev",
+      "featured": true,
+      "sort_order": 3,
+      "kind": "Application web",
+      "tagline": "Une base de films avec listes à voir, notes et avis.",
+      "year": "",
+      "content": "",
+      "skill_ids": [
+        13,
+        16,
+        18,
+        21,
+        22,
+        23,
+        24,
+        26,
+        31
+      ],
+      "images": []
+    },
+    {
+      "id": 8,
+      "slug": "megahertz",
+      "title": "Megahertz Radiocom",
+      "description": "Projet professionnel pour la refonte du site Megahertz Radiocom",
+      "tags": [
+        "Worpress thème custom",
+        "TailwindCSS",
+        "ACF"
+      ],
+      "image": "",
+      "github": "",
+      "demo": "",
+      "featured": false,
+      "sort_order": 3,
+      "kind": "",
+      "tagline": "",
+      "year": "",
+      "content": "",
+      "skill_ids": [
+        16,
+        18,
+        21,
+        23,
+        24,
+        31,
+        32,
+        33,
+        34
+      ],
+      "images": []
+    },
+    {
+      "id": 2,
+      "slug": "poke-idle",
+      "title": "Poke Idle",
+      "description": "Jeu pokemon idle avec pleins de fonctionnalités : Combat automatique contre des Pokémon sauvages, Système de gacha pour invoquer des Pokémon, toutes les générations et tous les pokemons sont disponibles, ...",
+      "tags": [
+        "Nuxt 4",
+        "Adonis",
+        "PostgreSQL",
+        "TailwindCSS",
+        "Websocket",
+        "Caddy",
+        "Docker"
+      ],
+      "image": "/api/uploads/1796380608183-gnpy47.webp",
+      "github": "https://github.com/jeremyduc73/poke-idle-legacy",
+      "demo": "https://poke-idle.fr/",
+      "featured": true,
+      "sort_order": 4,
+      "kind": "Jeu web",
+      "tagline": "Un jeu idle : combats automatiques et invocations.",
+      "year": "",
+      "content": "",
+      "skill_ids": [
+        13,
+        16,
+        18,
+        21,
+        22,
+        23,
+        24,
+        25,
+        31
+      ],
+      "images": []
+    },
+    {
+      "id": 1,
+      "slug": "portfolio-website",
+      "title": "Ancien portfolio",
+      "description": "Site portfolio moderne avec animations GSAP et smooth scrolling, développé avec Nuxt 4 et Hono.",
+      "tags": [
+        "Nuxt 4",
+        "TailwindCSS",
+        "GSAP",
+        "Hono",
+        "Docker",
+        "Caddy"
+      ],
+      "image": "/api/uploads/1796380608188-z471sy.webp",
+      "github": "https://github.com/jeremyduc73/portfolio",
+      "demo": "",
+      "featured": true,
+      "sort_order": 5,
+      "kind": "Site portfolio",
+      "tagline": "La version précédente de ce portfolio.",
+      "year": "2026",
+      "content": "",
+      "skill_ids": [
+        13,
+        16,
+        17,
+        18,
+        21,
+        22,
+        23,
+        24,
+        31
+      ],
+      "images": []
+    }
+  ],
+  "uploads": [
+    "1796380608167-1clasg.webp",
+    "1796380608173-zq1n76.webp",
+    "1796380608178-yz5f5b.webp",
+    "1796380608183-gnpy47.webp",
+    "1796380608188-z471sy.webp",
+    "1796385941627-v3k4tz.webp",
+    "1796385941648-ows9zm.webp",
+    "1796385941662-56jb11.webp",
+    "1796385941674-40foue.webp",
+    "1796385941682-e58ryj.webp"
+  ]
+}

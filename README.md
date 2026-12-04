@@ -20,7 +20,8 @@ Le code est en anglais (noms, classes, commentaires). Les textes affichés et le
 - **Tailwind 4** et **Lucide** : seulement pour le back office (`/admin`)
 
 ### Backend (`backend/`)
-- **Hono** et **better-sqlite3** (`data/portfolio.db`, captures dans `data/uploads/`)
+- **Hono** et **better-sqlite3** (`data/portfolio.db`, captures dans `data/uploads/`, contenu embarqué dans
+  `content/`)
 
 ### DevOps
 - **Docker & Docker Compose**, **GitHub Actions** (CI, puis images sur GHCR et déploiement par SSH)
@@ -40,7 +41,9 @@ gardent les anciens paquets) :
 docker compose up -d --build -V
 ```
 
-Pour partir des données du site en ligne (projets, parcours, textes ; les images restent celles du site en ligne) :
+Au premier démarrage, la base locale reçoit le contenu du site depuis `backend/content/` (voir « Le contenu
+embarqué » plus bas). Pour reprendre ensuite celui du site en ligne, s'il a changé dans le back office (les images
+restent alors celles du site en ligne) :
 
 ```bash
 docker compose exec backend npx tsx scripts/import-from-live.ts
@@ -99,6 +102,25 @@ frontend/
   production, elle n'écoute que sur `127.0.0.1:3333`).
 - **Changer le mot de passe** demande l'actuel. Le nouveau fait au moins 12 caractères, et les autres sessions sont
   déconnectées.
+
+### Le contenu embarqué
+
+`backend/content/` contient le contenu du site préparé en local : `release.json` (à propos, compétences, parcours,
+projets avec leurs technologies et leurs captures) et les images dans `uploads/`. Au démarrage, le backend
+l'applique une seule fois à chaque base qui ne l'a pas encore reçu, la base de production comprise : il remplace
+l'à propos, les compétences, le parcours et les projets, puis note l'identifiant de la version dans la table
+`content_releases`. Les textes du site, les réglages et le mot de passe ne sont pas touchés. Ensuite, c'est le back
+office qui fait foi.
+
+Pour publier une nouvelle version du contenu local, avec un nouvel identifiant :
+
+```bash
+docker compose exec backend npx tsx scripts/export-content.ts 2027-01-15-nouveaux-projets
+```
+
+puis commiter `backend/content/` et pousser sur `main`. En production, cette version remplacera les projets, les
+compétences, le parcours et l'à propos, y compris ce qui aurait changé entre-temps dans le back office : partir
+d'une base locale à jour (`import-from-live.ts`, puis les changements).
 
 ### Sources des données affichées
 

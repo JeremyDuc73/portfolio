@@ -20,6 +20,8 @@ ENV NODE_ENV=production
 COPY package.json ./
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/dist ./dist
+# the content release, applied once by each database (src/db/content-release.ts)
+COPY --from=builder /app/content ./content
 
 EXPOSE 3333
 
