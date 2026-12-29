@@ -1,8 +1,8 @@
 // The night scene of a page and its animations, ported from the prototype (portfolio-maquettes/neige): the real
 // panorama of La Plagne, the starry sky at the time of the visit, the real moon, the giant name rising behind the
-// ridges (home page only), live weather, smooth scrolling, the project panes, sections appearing, and the side
-// marker. The page (Vue) writes the text; this module only animates it, and fills the backdrop (.backdrop, empty in
-// the template). startPage() returns a function that stops everything when the page unmounts.
+// ridges (home page and client page), live weather, smooth scrolling, the project panes, sections appearing, and the
+// side marker. The page (Vue) writes the text; this module only animates it, and fills the backdrop (.backdrop, empty
+// in the template). startPage() returns a function that stops everything when the page unmounts.
 import Lenis from 'lenis'
 import { createPanorama, createNameRise, magnetize, createTilt } from './scenery.js'
 import { createMoon } from './moon.js'
@@ -21,8 +21,8 @@ async function laPlagneWeather() {
   return current
 }
 
-// name: the text of the giant name that rises (home page); without it, the scene only has the sky, the moon and the
-// panorama. starless: the first screen's texts under which no star is drawn.
+// name: the giant words that rise (the name on the home page, « Votre site » on the client page); without them, the
+// scene only has the sky, the moon and the panorama. starless: the first screen's texts under which no star is drawn.
 export function startPage({ name = null, starless } = {}) {
   const ac = new AbortController()
   const { signal } = ac

@@ -3,7 +3,7 @@
 <template>
   <div class="site-footer">
     <span>© {{ year }} {{ name }} · Lyon · La Plagne</span>
-    <span class="footer-links"><button class="open-credits" type="button">Crédits</button><a href="#haut">Revenir en haut ↑</a></span>
+    <span class="footer-links"><a href="/mentions-legales">Mentions légales</a><button class="open-credits" type="button">Crédits</button><a href="#haut">Revenir en haut ↑</a></span>
   </div>
 </template>
 

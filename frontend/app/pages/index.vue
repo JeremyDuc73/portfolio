@@ -11,7 +11,10 @@
         <div class="hero-top"><span>Portfolio · {{ year }}</span><a class="weather"><i />La Plagne</a></div>
         <h1 class="hero-name">{{ name }}</h1>
         <div class="hero-text-block">
-          <p class="hero-text">{{ intro }}</p>
+          <div>
+            <p class="hero-text">{{ intro }}</p>
+            <div class="contact-actions"><RollingLink class="write" href="/creation-de-sites" text="Faire créer votre site" /></div>
+          </div>
           <ol class="toc">
             <li v-for="(p, i) in projects" :key="p.slug"><a :href="`#${p.slug}`"><span>{{ pad2(i + 1) }}</span>{{ p.title }}</a></li>
             <li><a href="#parcours"><span>—</span>Parcours</a></li>

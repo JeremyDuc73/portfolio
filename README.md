@@ -55,6 +55,8 @@ docker compose exec backend npx tsx scripts/import-from-live.ts
 |------|-------------------|
 | `/` | Intro (le nom se lève), un écran par projet affiché, le parcours, le contact |
 | `/projets/<slug>` | Un projet en grand, son récit, ses captures, puis le projet suivant |
+| `/creation-de-sites` | La page pour les clients : les sites déjà en ligne, l'offre, le contact. Ses textes sont dans `app/utils/offer.ts`, ses captures dans `public/references/` |
+| `/mentions-legales` | Éditeur et hébergeur (`app/utils/legal.ts`) |
 | `/maintenance` | Le site en maintenance (réglage du back office) |
 | `/admin` | Le back office |
 

@@ -77,7 +77,7 @@ function positions(lst) {
 const absorption = (alt) => 0.2 * (1 / (Math.sin(alt * RAD) + 0.50572 * (alt + 6.07995) ** -1.6364) - 1)
 
 // starless: the arrival's texts under which no star is drawn (a dot between two letters looked like a typo)
-export function createSky(backdrop, { reduce, starless = '.hero-top, .hero-text, .toc' }) {
+export function createSky(backdrop, { reduce, starless = '.hero-top, .hero-text, .hero .contact-actions, .toc' }) {
   const el = document.createElement('div')
   el.className = 'sky'
   el.setAttribute('aria-hidden', 'true')

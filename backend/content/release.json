@@ -1,9 +1,9 @@
 {
-  "id": "2026-12-04-refonte",
+  "id": "2026-12-29-clients",
   "about": {
     "name": "Jérémy Duc",
     "title": "Développeur Web Full-Stack",
-    "bio": "Passionné par le développement web moderne, je conçois des applications performantes et élégantes. Mon approche combine créativité technique et attention aux détails pour créer des expériences utilisateur exceptionnelles.",
+    "bio": "J'ai grandi à La Plagne et je vis à Lyon. Développeur web en alternance à l'agence LesBonsTech, je crée aussi des sites à mon compte, avec ma micro-entreprise.",
     "location": "Lyon et La plagne - Savoie",
     "email": "ducjeremy.web@gmail.com",
     "github": "https://github.com/JeremyDuc73",
@@ -265,7 +265,7 @@
       "role": "Master développement web",
       "company": "ESCEN TECH - Lyon",
       "period": "2025-2027",
-      "description": "Je suis actuellement en première année de master au sein de l'ESCEN à Lyon et j'ai pu commencer à approfondir des connaissances en infrastructure réseau, en IA, et en gestion de projet.",
+      "description": "Je suis actuellement en deuxième année de master au sein de l'ESCEN à Lyon et j'ai pu commencer à approfondir des connaissances en infrastructure réseau, en IA, et en gestion de projet.",
       "sort_order": 6
     }
   ],
@@ -282,9 +282,9 @@
       "featured": true,
       "sort_order": 0,
       "kind": "Projet principal · jeu en ligne",
-      "tagline": "Un jeu de collection de cartes Pokémon, gratuit et sans achat.",
+      "tagline": "Un jeu de collection de cartes Pokémon, gratuit. 35 000 inscrits en trois mois, 15 000 joueurs par jour.",
       "year": "2026",
-      "content": "HoloPocket est un jeu de collection de cartes Pokémon en ligne : un projet de fan, gratuit et non officiel, sans aucun achat. Toutes les extensions y sont, avec les vraies cartes en français, leurs vraies raretés et leur cote Cardmarket.\n\n## Le jeu\n- Ouvrir des boosters avec son énergie, compléter ses classeurs et ses master sets\n- Échanger et enchérir entre joueurs, avec la monnaie du jeu\n- Monter une équipe : chat, objectifs communs, raids et duels\n- Des mini-jeux chaque jour et un quiz en direct\n- Une chambre en 3D à décorer, un partenaire Pokémon, un bot Discord\n\n## Sous le capot\nLe catalogue vient de l'API TCGdex et du guide des prix public de Cardmarket, relus chaque nuit ; les extensions de Pokémon TCG Pocket viennent de Poképédia.\n\nToute action qui touche aux pièces ou aux cartes est une transaction PostgreSQL avec verrous de ligne, et chaque mouvement est écrit dans un journal : un solde ne peut pas devenir négatif, même quand deux actions arrivent en même temps.\n\n- API : Fastify, PostgreSQL en SQL brut, zod\n- Interface : React 19, Vite, Tailwind 4, TanStack Query, Three.js pour la 3D\n- Application installable, avec notifications\n- Bot Discord (discord.js), images de partage générées avec satori",
+      "content": "HoloPocket est un jeu de collection de cartes Pokémon en ligne : un projet de fan, gratuit et non officiel, sans aucun achat. Toutes les extensions y sont, avec les vraies cartes en français, leurs vraies raretés et leur cote Cardmarket.\n\nOuvert le 29 septembre 2026, il compte trois mois plus tard 35 000 inscrits et 15 000 joueurs par jour. Ils ont ouvert plus de 100 millions de boosters et conclu 2,7 millions d'échanges.\n\n## Le jeu\n- Ouvrir des boosters avec son énergie, compléter ses classeurs et ses master sets\n- Échanger et enchérir entre joueurs, avec la monnaie du jeu\n- Monter une équipe : chat, objectifs communs, raids et duels\n- Des mini-jeux chaque jour et un quiz en direct\n- Une chambre en 3D à décorer, un partenaire Pokémon, un bot Discord\n\n## Sous le capot\nLe catalogue vient de l'API TCGdex et du guide des prix public de Cardmarket, relus chaque nuit ; les extensions de Pokémon TCG Pocket viennent de Poképédia.\n\nToute action qui touche aux pièces ou aux cartes est une transaction PostgreSQL avec verrous de ligne, et chaque mouvement est écrit dans un journal : un solde ne peut pas devenir négatif, même quand deux actions arrivent en même temps.\n\n- API : Fastify, PostgreSQL en SQL brut, zod\n- Interface : React 19, Vite, Tailwind 4, TanStack Query, Three.js pour la 3D\n- Application installable, avec notifications\n- Bot Discord (discord.js), images de partage générées avec satori",
       "skill_ids": [
         14,
         18,
